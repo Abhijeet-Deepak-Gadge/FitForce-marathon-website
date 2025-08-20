@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitForce Marathon - Run. Give. Grow.</title>
+    <meta name="description" content="Join FitForce Marathon - premium running events that combine athletic excellence with charitable giving. Register now for our upcoming marathon.">
+    <meta name="theme-color" content="#FF6A00">
+    
+    <!-- OpenGraph -->
+    <meta property="og:title" content="FitForce Marathon - Run. Give. Grow.">
+    <meta property="og:description" content="Premium running events that combine athletic excellence with charitable giving.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fitforcemarathon.com">
+    <meta property="og:image" content="https://fitforcemarathon.com/og-image.jpg">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "FitForce Marathon",
+        "description": "Premium marathon event management company combining athletic excellence with charitable giving",
+        "url": "https://fitforcemarathon.com",
+        "logo": "https://fitforcemarathon.com/assets/logo2.png",
+        "sameAs": [
+            "https://facebook.com/fitforcemarathon",
+            "https://instagram.com/fitforcemarathon",
+            "https://twitter.com/fitforcemarathon"
+        ],
+        "event": {
+            "@type": "SportsEvent",
+            "name": "FitForce Marathon 2025",
+            "startDate": "2025-10-15T06:00:00-05:00",
+            "location": {
+                "@type": "Place",
+                "name": "Downtown Marathon Course",
+                "address": "Chicago, IL"
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://fitforcemarathon.com#register",
+                "price": "85",
+                "priceCurrency": "USD"
+            }
+        }
+    }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Antonio:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo2.png">
+</head>
+<body class="bg-black text-gray-100 font-inter">
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full bg-black/90 backdrop-blur-sm z-50 border-b border-gray-700/30">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <img src="assets/logo2.png" alt="FitForce Marathon Logo" class="h-8 w-auto">
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#philanthropy" class="nav-link">Philanthropy</a>
+                    <a href="#events" class="nav-link">Events to Date</a>
+                    <a href="#timing" class="nav-link">See Timing</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <a href="#upcoming" class="nav-link">Upcoming</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex items-center space-x-3">
+                    <a href="#register" class="btn-primary">Register Now</a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Toggle menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden border-t border-gray-700/30">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#about" class="mobile-nav-link">About</a>
+                    <a href="#philanthropy" class="mobile-nav-link">Philanthropy</a>
+                    <a href="#events" class="mobile-nav-link">Events to Date</a>
+                    <a href="#timing" class="mobile-nav-link">See Timing</a>
+                    <a href="#gallery" class="mobile-nav-link">Gallery</a>
+                    <a href="#upcoming" class="mobile-nav-link">Upcoming</a>
+                    <a href="#contact" class="mobile-nav-link">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!--Main-->
+    <main id="main-content" class="pt-16">
+        <!-- Featured Event Banner Section -->
+        <section id="hero" class="py-12 lg:py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6">
+            <!-- Hero Section -->
+                <div class="absolute inset-0 bg-black/70 z-0"></div>
+
+                <div class="container relative z-10 px-4 sm:px-6 text-center">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-antonio font-bold mb-6 leading-tight">
+                    FitForce Club
+                    <span class="block text-orange-500">Run. Give. Grow.</span>
+                    </h1>
+                </div>
+                </div>
+            </section>
+
+            <!-- Event Image -->
+                <div class="w-full max-w-2xl mx-auto overflow-hidden rounded-lg shadow-md mb-6">
+                    <img
+                        src="assets/img1.png"
+                        alt="Chicago Marathon 2025"
+                        class="w-full aspect-[3/2] object-cover object-center"
+                    />
+                </div>
+
+
+            <!-- Event Content -->
+            <div class="text-center max-w-2xl mx-auto fade-in">
+            <h2 class="text-2xl md:text-3xl font-bold text-white-800 mb-1">EcoKids Marathon 2025</h2>
+            <p class="text-base text-white-600 mb-3">October 15, 2025 · Shivaji Nagar Police Ground</p>
+            
+            <!-- Register Button -->
+            <div class="text-center">
+                    <a href="Ecokids.html" class="btn-primary">Learn More</a>
+            </div>
+        </div>
+        </section>
+    </main>
+ 
+    
+        <!-- About Us -->
+        <section id="about" class="py-16 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <h2 class="section-heading">About FitForce</h2>
+                        <p class="text-lg text-gray-300 mb-6">
+                            We're not just event organizers—we're race architects. FitForce specializes in creating premium marathon experiences that combine world-class athletic competition with meaningful charitable impact.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-8">
+                            From permits and logistics to expo coordination, volunteer management, medical support, and precise timing systems, we handle every detail so runners can focus on what matters most: their race and their cause.
+                        </p>
+                        
+                        <!-- Icon Grid -->
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="feature-card">
+                                <div class="feature-icon">⚙️</div>
+                                <h3 class="font-semibold mb-2">Operations</h3>
+                                <p class="text-sm text-gray-400">End-to-end race management</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🛡️</div>
+                                <h3 class="font-semibold mb-2">Safety</h3>
+                                <p class="text-sm text-gray-400">Medical & emergency protocols</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🌱</div>
+                                <h3 class="font-semibold mb-2">Sustainability</h3>
+                                <p class="text-sm text-gray-400">Eco-friendly race practices</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🤝</div>
+                                <h3 class="font-semibold mb-2">Community</h3>
+                                <p class="text-sm text-gray-400">Building lasting connections</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in">
+                        <div class="photo-mosaic">
+                            <div class="photo-card">
+                                <div class="photo-placeholder">🏃‍♀️</div>
+                                <p class="photo-caption">Race Day Excellence</p>
+                            </div>
+                            <div class="photo-card">
+                                <div class="photo-placeholder">🎯</div>
+                                <p class="photo-caption">Precision Timing</p>
+                            </div>
+                            <div class="photo-card">
+                                <div class="photo-placeholder">❤️</div>
+                                <p class="photo-caption">Community Impact</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sponsors Strip -->
+        <section class="py-12 bg-graphite">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="sponsor-carousel">
+                    <div class="sponsor-track">
+                        <div class="sponsor-logo">Nike</div>
+                        <div class="sponsor-logo">Gatorade</div>
+                        <div class="sponsor-logo">Garmin</div>
+                        <div class="sponsor-logo">Under Armour</div>
+                        <div class="sponsor-logo">PowerBar</div>
+                        <div class="sponsor-logo">New Balance</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Philanthropy -->
+        <section id="philanthropy" class="py-16 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="section-heading">Run For Good</h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Every step you take creates positive change. Our charity partnerships have raised over $2.3M for causes that matter.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="impact-stat fade-in">
+                        <div class="stat-number">$2.3M+</div>
+                        <div class="stat-label">Funds Raised</div>
+                    </div>
+                    <div class="impact-stat fade-in">
+                        <div class="stat-number">15,000+</div>
+                        <div class="stat-label">Runners United</div>
+                    </div>
+                    <div class="impact-stat fade-in">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Trees Planted</div>
+                    </div>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <a href="#contact" class="btn-primary">Become a Charity Partner</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Events To Date -->
+        <section id="events" class="py-16 lg:py-24 bg-graphite">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="section-heading">Our Journey</h2>
+                    <p class="text-xl text-gray-300">Milestones that define our commitment to excellence</p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item fade-in" data-year="2025">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold mb-2">Chicago Marathon</h3>
+                            <p class="text-gray-400 mb-2">5,200 participants • $580K raised</p>
+                            <div class="timeline-badges">
+                                <span class="badge">Course Record</span>
+                                <span class="badge">Largest Event</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item fade-in" data-year="2024">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold mb-2">Austin Marathon</h3>
+                            <p class="text-gray-400 mb-2">3,800 participants • $420K raised</p>
+                            <div class="timeline-badges">
+                                <span class="badge">Sustainability Award</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item fade-in" data-year="2023">
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-semibold mb-2">Denver Marathon</h3>
+                            <p class="text-gray-400 mb-2">2,100 participants • $245K raised</p>
+                            <div class="timeline-badges">
+                                <span class="badge">First Event</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Race Results -->
+        
+        <section id="timing" class="py-16 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="section-heading">Race Results</h2>
+                    <p class="text-xl text-gray-300">Find your time and celebrate your achievement</p>
+                </div>
+              <div class="w-24 border-b-2 border-gray-500 mx-auto mt-3"></div>
+        </div>
+
+    <!-- Grid Layout -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      
+      <!-- Card 1 -->
+      <div class="flex flex-col items-center transition-transform duration-700 ease-out hover:scale-105 hover:-translate-y-2 event-card">
+        <img src="assets/img1.png" alt="Sawantwadi Marathon" class="rounded-2xl shadow-lg w-60 h-40 object-contain bg-white p-2" />
+        <p class="mt-4 text-lg font-semibold">15th-16th August 2025</p>
+        <div class="flex items-center space-x-3">
+            <a href="#register" class="btn-primary">Results</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flex flex-col items-center transition-transform duration-700 ease-out hover:scale-105 hover:-translate-y-2 event-card">
+        <img src="assets/img1.png" alt="Stone Ridge Marathon" class="rounded-full shadow-lg w-40 h-40 object-contain bg-white p-2" />
+        <p class="mt-4 text-lg font-semibold">10th August 2025</p>
+        <div class="flex items-center space-x-3">
+            <a href="#register" class="btn-primary">Results</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flex flex-col items-center transition-transform duration-700 ease-out hover:scale-105 hover:-translate-y-2 event-card">
+        <img src="assets/img1.png" alt="Durshet Marathon" class="rounded-full shadow-lg w-40 h-40 object-contain bg-white p-2" />
+        <p class="mt-4 text-lg font-semibold">20th July 2025</p>
+        <div class="flex items-center space-x-3">
+            <a href="#register" class="btn-primary">Results</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="flex flex-col items-center transition-transform duration-700 ease-out hover:scale-105 hover:-translate-y-2 event-card">
+        <img src="assets/img1.png" alt="Soldierathon" class="rounded-2xl shadow-lg w-60 h-40 object-contain bg-white p-2" />
+        <p class="mt-4 text-lg font-semibold">29th June 2025</p>
+        <div class="flex items-center space-x-3">
+            <a href="#register" class="btn-primary">Results</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+        <!-- Photo Gallery -->
+            <section id="gallery" class="py-16 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="section-heading">Gallery</h2>
+                    <p class="text-xl text-gray-300">Moments we've captured together</p>
+                </div>
+            </div>
+
+            <!-- Image Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 fade-in">
+                <img src="assets/photo1.jpg" alt="Gallery Image 1" class="w-full h-32 sm:h-36 md:h-40 lg:h-44 object-cover rounded-lg cursor-pointer gallery-img">
+                <img src="assets/photo1.jpg" alt="Gallery Image 2" class="w-full h-32 sm:h-36 md:h-40 lg:h-44 object-cover rounded-lg cursor-pointer gallery-img">
+                <img src="assets/photo1.jpg" alt="Gallery Image 3" class="w-full h-32 sm:h-36 md:h-40 lg:h-44 object-cover rounded-lg cursor-pointer gallery-img">
+                <img src="assets/photo1.jpg" alt="Gallery Image 4" class="w-full h-32 sm:h-36 md:h-40 lg:h-44 object-cover rounded-lg cursor-pointer gallery-img">
+                <img src="assets/photo1.jpg" alt="Gallery Image 5" class="w-full h-32 sm:h-36 md:h-40 lg:h-44 object-cover rounded-lg cursor-pointer gallery-img">
+                <img src="assets/photo1.jpg" alt="Gallery Image 6" class="w-full h-32 sm:h-36 md:h-40 lg:h-44 object-cover rounded-lg cursor-pointer gallery-img">
+            </div>
+
+
+
+            <!-- View  Button -->
+            <div class="text-center mt-10">
+            <a href="gallery.html" class="inline-round bg-orange-600 text-white px-6 py-3 rounded hover:bg-orange-700 transition">
+                View More
+            </a>
+            </div>
+        </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 hidden">
+        <span id="close-lightbox" class="absolute top-5 right-5 text-white text-4xl cursor-pointer">&times;</span>
+        <img id="lightbox-img" src="" alt="Expanded" class="max-w-full max-h-[80vh] rounded-lg shadow-lg">
+        </div>
+
+
+        
+        <!-- Donations Gallery -->
+        <section id="donations" class="py-16 lg:py-24 bg-graphite">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="section-heading">Giving Back</h2>
+                    <p class="text-xl text-gray-300">See how your participation creates real change in our communities</p>
+                </div>
+                
+                <div class="donation-gallery">
+                    <div class="donation-item fade-in">
+                        <div class="donation-image">🏠</div>
+                        <div class="donation-content">
+                            <h3 class="text-lg font-semibold mb-2">Senior Care Center</h3>
+                            <p class="text-gray-400">$45,000 donated for recreational facilities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-item fade-in">
+                        <div class="donation-image">🍎</div>
+                        <div class="donation-content">
+                            <h3 class="text-lg font-semibold mb-2">Food Bank Support</h3>
+                            <p class="text-gray-400">15,000 meals provided to families in need</p>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-item fade-in">
+                        <div class="donation-image">📚</div>
+                        <div class="donation-content">
+                            <h3 class="text-lg font-semibold mb-2">Education Initiative</h3>
+                            <p class="text-gray-400">Scholarships for 25 underprivileged students</p>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-item fade-in">
+                        <div class="donation-image">🌳</div>
+                        <div class="donation-content">
+                            <h3 class="text-lg font-semibold mb-2">Environmental Impact</h3>
+                            <p class="text-gray-400">500 trees planted in local communities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Upcoming Events -->
+        <section id="upcoming" class="py-16 lg:py-24">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 fade-in">
+            <h2 class="section-heading">Upcoming Marathons</h2>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 fade-in">
+            
+            <!-- Marathon 1 -->
+            <div class="event-card bg-transperent rounded-lg shadow-lg p-4 text-center">
+            <div class="overflow-hidden w-full h-40 sm:h-48 md:h-56 rounded-lg mb-4">
+                <img 
+                src="assets/img1.png" 
+                alt="Chicago Marathon 2025" 
+                class="event-img w-full h-full object-cover transition-transform duration-700 ease-out" />
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Chicago Marathon 2025</h3>
+            <a href="#Ecokids" class="btn-primary w-full max-w-xs mx-auto block text-center">Register</a>
+            </div>
+
+            <!-- Marathon 2 -->
+            <div class="event-card bg-transperent rounded-lg shadow-lg p-4 text-center">
+            <div class="overflow-hidden w-full h-40 sm:h-48 md:h-56 rounded-lg mb-4">
+                <img 
+                src="assets/img1.png" 
+                alt="Chicago Marathon 2025" 
+                class="event-img w-full h-full object-cover transition-transform duration-700 ease-out" />
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Chicago Marathon 2025</h3>
+            <a href="#Ecokids" class="btn-primary w-full max-w-xs mx-auto block text-center">Register</a>
+            </div>
+
+            <!-- Marathon 3 -->
+            <div class="event-card bg-transperent rounded-lg shadow-lg p-4 text-center">
+            <div class="overflow-hidden w-full h-40 sm:h-48 md:h-56 rounded-lg mb-4">
+                <img 
+                src="assets/img1.png" 
+                alt="Chicago Marathon 2025" 
+                class="event-img w-full h-full object-cover transition-transform duration-700 ease-out" />
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Chicago Marathon 2025</h3>
+            <a href="#Ecokids" class="btn-primary w-full max-w-xs mx-auto block text-center">Register</a>
+            </div>
+
+            </div>
+        </div>
+        </section>
+
+
+        
+        <!-- Register Section -->
+        <section id="register" class="py-16 lg:py-24 bg-gradient-to-br from-orange-600 to-orange-500">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <div class="max-w-3xl mx-auto fade-in">
+                    <h2 class="text-3xl sm:text-4xl font-antonio font-bold mb-6 text-white">
+                        Ready to Run for Good?
+                    </h2>
+                    <p class="text-xl text-orange-100 mb-8">
+                        Join thousands of runners making a difference. Register now for the ultimate marathon experience.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#" class="btn-white btn-large">Register for Marathon</a>
+                        <a href="#contact" class="btn-outline-white btn-large">Get More Info</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- FAQ -->
+            <section class="py-16 lg:py-24 bg-graphite text-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 fade-in">
+                <h2 class="section-heading">Frequently Asked Questions</h2>
+                </div>
+
+                <div class="max-w-3xl mx-auto">
+                <div class="faq-accordion space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item fade-in border-b border-gray-700 pb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left text-lg font-medium focus:outline-none">
+                        <span>How do I register for the marathon?</span>
+                        <span class="faq-icon text-xl">+</span>
+                    </button>
+                    <div class="faq-answer hidden mt-3 text-gray-300 transition-all duration-300 ease-in-out">
+                        <p>Registration opens 6 months before each event. You can register online through our website or at selected running stores. Early bird pricing is available for the first 1,000 registrants.</p>
+                    </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item fade-in border-b border-gray-700 pb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left text-lg font-medium focus:outline-none">
+                        <span>What is your refund and deferral policy?</span>
+                        <span class="faq-icon text-xl">+</span>
+                    </button>
+                    <div class="faq-answer hidden mt-3 text-gray-300 transition-all duration-300 ease-in-out">
+                        <p>Full refunds are available up to 90 days before the event. Deferrals to the following year are available up to 30 days before the event for a $25 processing fee.</p>
+                    </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item fade-in border-b border-gray-700 pb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left text-lg font-medium focus:outline-none">
+                        <span>When and where is packet pickup?</span>
+                        <span class="faq-icon text-xl">+</span>
+                    </button>
+                    <div class="faq-answer hidden mt-3 text-gray-300 transition-all duration-300 ease-in-out">
+                        <p>Packet pickup is typically held 2-3 days before the race at the expo location. You can also pick up your packet on race morning starting 2 hours before the start time.</p>
+                    </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item fade-in border-b border-gray-700 pb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left text-lg font-medium focus:outline-none">
+                        <span>Are there pace groups available?</span>
+                        <span class="faq-icon text-xl">+</span>
+                    </button>
+                    <div class="faq-answer hidden mt-3 text-gray-300 transition-all duration-300 ease-in-out">
+                        <p>Yes! We offer pace groups from 3:00 to 6:00 hours in 15-minute increments. Our experienced pacers will help you achieve your goal time.</p>
+                    </div>
+                    </div>
+
+                    <!-- FAQ Item 5 -->
+                    <div class="faq-item fade-in border-b border-gray-700 pb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left text-lg font-medium focus:outline-none">
+                        <span>What medical support is available?</span>
+                        <span class="faq-icon text-xl">+</span>
+                    </button>
+                    <div class="faq-answer hidden mt-3 text-gray-300 transition-all duration-300 ease-in-out">
+                        <p>We have medical stations every 3-4 miles, mobile medical units on the course, and a full medical tent at the finish line staffed by licensed medical professionals.</p>
+                    </div>
+                    </div>
+
+                    <!-- FAQ Item 6 -->
+                    <div class="faq-item fade-in border-b border-gray-700 pb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left text-lg font-medium focus:outline-none">
+                        <span>Is bag drop service available?</span>
+                        <span class="faq-icon text-xl">+</span>
+                    </button>
+                    <div class="faq-answer hidden mt-3 text-gray-300 transition-all duration-300 ease-in-out">
+                        <p>Yes, secure bag drop is available at the start area. Bags will be transported to the finish line for pickup after you complete the race.</p>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-20 lg:py-28">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="section-heading">Get In Touch</h2>
+                    <p class="text-xl text-gray-300">Questions? We're here to help!</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center fade-in">
+                    <div class="feature-card">
+                        <div class="text-3xl mb-4">📞</div>
+                        <h3 class="text-lg font-semibold mb-2">Call Us</h3>
+                        <p class="text-gray-300">
+                            <a href="tel:+917338224842" class="hover:text-orange-500 transition-colors">+91 7338224842</a>
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="text-3xl mb-4">✉️</div>
+                        <h3 class="text-lg font-semibold mb-2">Email</h3>
+                        <p class="text-gray-300">
+                            <a href="mailto:info@fitforce.com" class="hover:text-orange-500 transition-colors">info@fitforce.com</a>
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="text-3xl mb-4">📍</div>
+                        <h3 class="text-lg font-semibold mb-2">Location</h3>
+                        <p class="text-gray-300">Shivaji Nagar Police Ground<br>Pune, Maharashtra</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+                            
+                
+    
+    <!-- Footer -->
+    <footer class="bg-graphite border-t border-gray-700">
+        <div class="container mx-auto px-4 sm:px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="assets/logo2.png" alt="FitForce Marathon" class="h-8 w-auto mb-4">
+                    <p class="text-gray-400 mb-4">Premium marathon experiences that combine athletic excellence with charitable impact.</p>
+                    <!-- Social Links -->
+                    <div class="flex space-x-3 sm:space-x-4 text-2xl">
+                        <!-- Facebook -->
+                        <a href="#" class="text-white hover:text-blue-500 transition transform hover:scale-110">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="#" class="text-white hover:text-pink-500 transition transform hover:scale-110">
+                            <i class="ri-instagram-line"></i>
+                        </a>
+
+                        <!-- Twitter/X -->
+                        <a href="#" class="text-white hover:text-sky-400 transition transform hover:scale-110">
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="footer-link">About Us</a></li>
+                        <li><a href="#upcoming" class="footer-link">Upcoming Events</a></li>
+                        <li><a href="#timing" class="footer-link">Race Results</a></li>
+                        <li><a href="#contact" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Sitemap</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p>📧 info@fitforcemarathon.com</p>
+                        <p>📞 +91 7338224842</p>
+                        <p>📍 Pune, Maharashtra</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 FitForce Marathon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top hidden" aria-label="Back to top">
+        ↑
+    </button>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <!-- Modal Container -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

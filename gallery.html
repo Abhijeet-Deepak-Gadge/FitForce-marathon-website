@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - FitForce Marathon</title>
+    <meta name="description" content="Explore moments from FitForce Marathon events - race photos, behind-the-scenes, and community impact gallery.">
+    <meta name="theme-color" content="#FF6A00">
+    
+    <!-- OpenGraph -->
+    <meta property="og:title" content="Gallery - FitForce Marathon">
+    <meta property="og:description" content="Explore moments from FitForce Marathon events - race photos, behind-the-scenes, and community impact.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fitforcemarathon.com/gallery">
+    <meta property="og:image" content="https://fitforcemarathon.com/og-image.jpg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Antonio:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary-orange: #FF6A00;
+            --secondary-orange: #FF8533;
+            --dark-bg: #0a0a0a;
+            --graphite: #1a1a1a;
+            --light-gray: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .font-antonio {
+            font-family: 'Antonio', sans-serif;
+        }
+
+        .bg-graphite {
+            background-color: var(--graphite);
+        }
+
+        .text-primary {
+            color: var(--primary-orange);
+        }
+
+        .bg-primary {
+            background-color: var(--primary-orange);
+        }
+
+        /* Navigation Styles */
+        .nav-link {
+            color: #e5e7eb;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-orange);
+        }
+
+        .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #FF6A00, #FF8533);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all var(--transition-fast);
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        }
+
+        .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+        left: 100%;
+        }
+
+        .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 106, 0, 0.3);
+        }
+
+
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #e5e7eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Gallery Styles */
+        .gallery-category {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .gallery-category.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #1a1a1a;
+    
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            background: transparent;
+            border: 2px solid #374151;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-orange);
+            border-color: var(--primary-orange);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Social Media */
+        .social-link {
+        display: inline-block;
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: transform var(--transition-fast);
+        }
+
+        .social-link:hover {
+        transform: scale(1.2);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .lightbox-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 106, 0, 0.8);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .section-heading {
+                font-size: 2rem;
+            }
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 106, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-black text-gray-100">
+    <!-- Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-orange-600 text-white p-2 rounded">Skip to main content</a>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-black/90 backdrop-blur-sm z-50 border-b border-gray-700/30">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html">
+                        <img src="assets/logo2.png" alt="FitForce Marathon Logo" class="h-8 w-auto">
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#philanthropy" class="nav-link">Philanthropy</a>
+                    <a href="index.html#events" class="nav-link">Events</a>
+                    <a href="index.html#timing" class="nav-link">Timing</a>
+                    <a href="gallery.html" class="nav-link text-primary">Gallery</a>
+                    <a href="index.html#upcoming" class="nav-link">Upcoming</a>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html#register" class="btn-primary">Register Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pt-16">
+        <!-- Hero Section -->
+        <section class="py-16 lg:py-24 bg-gradient-to-br from-gray-900 via-black to-gray-900">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <div class="max-w-4xl mx-auto animate-fade-in">
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-antonio font-bold mb-6 leading-tight">
+                        Our
+                        <span class="text-primary">Gallery</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                        Moments that define our journey - from finish line celebrations to community impact stories
+                    </p>
+                    <div class="w-24 h-1 bg-primary mx-auto rounded"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="py-12 bg-graphite">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="filter-btn active" data-filter="all">All Photos</button>
+                    <button class="filter-btn" data-filter="race">Race Day</button>
+                    <button class="filter-btn" data-filter="community">Community</button>
+                    <button class="filter-btn" data-filter="charity">Charity Work</button>
+                    <button class="filter-btn" data-filter="behind-scenes">Behind the Scenes</button>
+                    <button class="filter-btn" data-filter="awards">Awards & Recognition</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery-main" class="py-16 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6">
+                <!-- Race Day Photos -->
+                <div class="gallery-category mb-16 fade-in" data-category="race">
+                    <h2 class="section-heading text-center mb-8">Race Day Moments</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" data-src="assets/race1.jpg">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop&crop=center" alt="Marathon Start Line" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">The Starting Line</h3>
+                                <p class="text-sm">Energy and excitement as 5,000 runners prepare for the Chicago Marathon</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/race2.jpg">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop&crop=center" alt="Runners in Action" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Mile 13 Strong</h3>
+                                <p class="text-sm">Halfway point determination at the Chicago Marathon 2024</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/race3.jpg">
+                            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400&h=300&fit=crop&crop=center" alt="Finish Line Celebration" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Victory Achieved</h3>
+                                <p class="text-sm">Crossing the finish line after 26.2 miles of determination</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/race4.jpg">
+                            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop&crop=center" alt="Aid Station Volunteers" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Hydration Heroes</h3>
+                                <p class="text-sm">Our amazing volunteers keeping runners fueled and hydrated</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/race5.jpg">
+                            <img src="https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=400&h=300&fit=crop&crop=center" alt="Medal Ceremony" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Medal of Honor</h3>
+                                <p class="text-sm">Every finisher receives their well-earned medal</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/race6.jpg">
+                            <img src="https://images.unsplash.com/photo-1594736797933-d0d2a41d4d72?w=400&h=300&fit=crop&crop=center" alt="Elite Runners" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Elite Performance</h3>
+                                <p class="text-sm">Professional athletes setting new course records</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Impact -->
+                <div class="gallery-category mb-16 fade-in" data-category="community">
+                    <h2 class="section-heading text-center mb-8">Community Impact</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" data-src="assets/community1.jpg">
+                            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop&crop=center" alt="Community Support" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Neighborhood Cheers</h3>
+                                <p class="text-sm">Local communities showing incredible support along the route</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/community2.jpg">
+                            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=400&h=300&fit=crop&crop=center" alt="Kids Participation" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Future Runners</h3>
+                                <p class="text-sm">Kids run inspiring the next generation of athletes</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/community3.jpg">
+                            <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&h=300&fit=crop&crop=center" alt="Family Support" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Family First</h3>
+                                <p class="text-sm">Families coming together to support their marathon heroes</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/community4.jpg">
+                            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop&crop=center" alt="Diverse Runners" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Unity in Running</h3>
+                                <p class="text-sm">Bringing together people from all walks of life</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charity Work -->
+                <div class="gallery-category mb-16 fade-in" data-category="charity">
+                    <h2 class="section-heading text-center mb-8">Charity & Giving</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" data-src="assets/charity1.jpg">
+                            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop&crop=center" alt="Charity Check Presentation" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">$580K Donation</h3>
+                                <p class="text-sm">Presenting our largest charity contribution to local food banks</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/charity2.jpg">
+                            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&h=300&fit=crop&crop=center" alt="Tree Planting" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Green Initiative</h3>
+                                <p class="text-sm">Planting 500 trees as part of our environmental commitment</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/charity3.jpg">
+                            <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?w=400&h=300&fit=crop&crop=center" alt="Senior Care Visit" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Senior Care Support</h3>
+                                <p class="text-sm">Visiting local senior centers with funds for recreational facilities</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/charity4.jpg">
+                            <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=400&h=300&fit=crop&crop=center" alt="Education Support" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Education First</h3>
+                                <p class="text-sm">Providing scholarships to 25 underprivileged students</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Behind the Scenes -->
+                <div class="gallery-category mb-16 fade-in" data-category="behind-scenes">
+                    <h2 class="section-heading text-center mb-8">Behind the Scenes</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" data-src="assets/bts1.jpg">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop&crop=center" alt="Setup Crew" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Pre-Dawn Setup</h3>
+                                <p class="text-sm">Our dedicated crew setting up before sunrise</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/bts2.jpg">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&h=300&fit=crop&crop=center" alt="Volunteer Briefing" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Volunteer Training</h3>
+                                <p class="text-sm">Briefing our 500+ volunteers before race day</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/bts3.jpg">
+                            <img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=400&h=300&fit=crop&crop=center" alt="Medical Team" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Medical Preparedness</h3>
+                                <p class="text-sm">Our medical team ensuring runner safety throughout the course</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/bts4.jpg">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&h=300&fit=crop&crop=center" alt="Timing System" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Precision Timing</h3>
+                                <p class="text-sm">Advanced timing systems ensuring accurate results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Awards & Recognition -->
+                <div class="gallery-category mb-16 fade-in" data-category="awards">
+                    <h2 class="section-heading text-center mb-8">Awards & Recognition</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" data-src="assets/awards1.jpg">
+                            <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=400&h=300&fit=crop&crop=center" alt="Sustainability Award" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Sustainability Excellence</h3>
+                                <p class="text-sm">Recognized for our eco-friendly race practices</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/awards2.jpg">
+                            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop&crop=center" alt="Community Impact Award" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Community Champion</h3>
+                                <p class="text-sm">Awarded for outstanding charitable contributions</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/awards3.jpg">
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&crop=center" alt="Course Record" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">New Course Record</h3>
+                                <p class="text-sm">Celebrating the new marathon course record set in 2024</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item" data-src="assets/awards4.jpg">
+                            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop&crop=center" alt="Team Recognition" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="font-semibold mb-1">Team Excellence</h3>
+                                <p class="text-sm">Our organizing team receives recognition for event management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Load More Section -->
+        <section class="py-12 bg-graphite text-center">
+            <div class="container mx-auto px-4 sm:px-6">
+                <p class="text-gray-300 mb-6">Want to see more memories from our events?</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="index.html#upcoming" class="btn-primary">Join Our Next Event</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-16 lg:py-24 bg-gradient-to-br from-orange-600 to-orange-500">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-3xl sm:text-4xl font-antonio font-bold mb-6 text-white">
+                        Be Part of Our Next Story
+                    </h2>
+                    <p class="text-xl text-orange-100 mb-8">
+                        Create your own memorable moments at our upcoming marathon events. Register now and become part of our growing community.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="index.html#register" class="bg-white text-orange-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Register Now</a>
+                        <a href="index.html#contact" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-orange-600 transition-colors">Get More Info</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            <button class="lightbox-nav lightbox-prev">&#8249;</button>
+            <button class="lightbox-nav lightbox-next">&#8250;</button>
+            <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
+                <h3 id="lightbox-title" class="text-lg font-semibold mb-2"></h3>
+                <p id="lightbox-description" class="text-sm text-gray-300"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-graphite border-t border-gray-700">
+        <div class="container mx-auto px-4 sm:px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="assets/logo2.png" alt="FitForce Marathon" class="h-8 w-auto mb-4">
+                    <p class="text-gray-400 mb-4">Premium marathon experiences that combine athletic excellence with charitable impact.</p>
+                    <!-- Social Links -->
+                    <div class="flex space-x-3 sm:space-x-4 text-2xl">
+                        <!-- Facebook -->
+                        <a href="#" class="text-white hover:text-blue-500 transition transform hover:scale-110">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="#" class="text-white hover:text-pink-500 transition transform hover:scale-110">
+                            <i class="ri-instagram-line"></i>
+                        </a>
+
+                        <!-- Twitter/X -->
+                        <a href="#" class="text-white hover:text-sky-400 transition transform hover:scale-110">
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html#about" class="text-gray-400 hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="index.html#upcoming" class="text-gray-400 hover:text-primary transition-colors">Upcoming Events</a></li>
+                        <li><a href="index.html#timing" class="text-gray-400 hover:text-primary transition-colors">Race Results</a></li>
+                        <li><a href="index.html#contact" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Gallery</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Race Photos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Community Impact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Behind the Scenes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Awards</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p>📧 info@fitforcemarathon.com</p>
+                        <p>📞 +91 7338224842</p>
+                        <p>📍 Pune, Maharashtra</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 FitForce Marathon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top hidden" aria-label="Back to top">
+        ↑
+    </button>
+
+    <script>
+        // Gallery functionality
+        class GalleryManager {
+            constructor() {
+                this.currentImageIndex = 0;
+                this.filteredImages = [];
+                this.allImages = [];
+                this.init();
+            }
+
+            init() {
+                this.setupFilterButtons();
+                this.setupLightbox();
+                this.setupScrollAnimations();
+                this.setupBackToTop();
+                this.setupLoadMore();
+                this.collectAllImages();
+            }
+
+            collectAllImages() {
+                this.allImages = Array.from(document.querySelectorAll('.gallery-item'));
+                this.filteredImages = [...this.allImages];
+            }
+
+
+            setupFilterButtons() {
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                
+                filterButtons.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        // Update active button
+                        filterButtons.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        
+                        // Filter images
+                        const filter = btn.dataset.filter;
+                        this.filterImages(filter);
+                    });
+                });
+            }
+
+            filterImages(filter) {
+                const categories = document.querySelectorAll('.gallery-category');
+                
+                categories.forEach(category => {
+                    if (filter === 'all') {
+                        category.style.display = 'block';
+                        setTimeout(() => category.classList.add('fade-in'), 100);
+                    } else {
+                        if (category.dataset.category === filter) {
+                            category.style.display = 'block';
+                            setTimeout(() => category.classList.add('fade-in'), 100);
+                        } else {
+                            category.classList.remove('fade-in');
+                            setTimeout(() => category.style.display = 'none', 300);
+                        }
+                    }
+                });
+
+                // Update filtered images for lightbox
+                if (filter === 'all') {
+                    this.filteredImages = [...this.allImages];
+                } else {
+                    const activeCategory = document.querySelector(`[data-category="${filter}"]`);
+                    this.filteredImages = activeCategory ? 
+                        Array.from(activeCategory.querySelectorAll('.gallery-item')) : [];
+                }
+            }
+
+            setupLightbox() {
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                const lightboxTitle = document.getElementById('lightbox-title');
+                const lightboxDescription = document.getElementById('lightbox-description');
+                const closeBtn = document.querySelector('.lightbox-close');
+                const prevBtn = document.querySelector('.lightbox-prev');
+                const nextBtn = document.querySelector('.lightbox-next');
+
+                // Open lightbox
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('.gallery-item')) {
+                        const galleryItem = e.target.closest('.gallery-item');
+                        const img = galleryItem.querySelector('img');
+                        const overlay = galleryItem.querySelector('.gallery-overlay');
+                        
+                        if (img && overlay) {
+                            const title = overlay.querySelector('h3').textContent;
+                            const description = overlay.querySelector('p').textContent;
+                            
+                            this.currentImageIndex = this.filteredImages.indexOf(galleryItem);
+                            this.showLightboxImage(img.src, title, description);
+                            lightbox.classList.add('active');
+                        }
+                    }
+                });
+
+                // Close lightbox
+                closeBtn.addEventListener('click', () => {
+                    lightbox.classList.remove('active');
+                });
+
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        lightbox.classList.remove('active');
+                    }
+                });
+
+                // Navigation
+                prevBtn.addEventListener('click', () => this.showPrevImage());
+                nextBtn.addEventListener('click', () => this.showNextImage());
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (lightbox.classList.contains('active')) {
+                        switch(e.key) {
+                            case 'Escape':
+                                lightbox.classList.remove('active');
+                                break;
+                            case 'ArrowLeft':
+                                this.showPrevImage();
+                                break;
+                            case 'ArrowRight':
+                                this.showNextImage();
+                                break;
+                        }
+                    }
+                });
+            }
+
+            showLightboxImage(src, title, description) {
+                const lightboxImg = document.getElementById('lightbox-img');
+                const lightboxTitle = document.getElementById('lightbox-title');
+                const lightboxDescription = document.getElementById('lightbox-description');
+                
+                lightboxImg.src = src;
+                lightboxTitle.textContent = title;
+                lightboxDescription.textContent = description;
+            }
+
+            showPrevImage() {
+                this.currentImageIndex = this.currentImageIndex > 0 ? 
+                    this.currentImageIndex - 1 : this.filteredImages.length - 1;
+                this.updateLightboxContent();
+            }
+
+            showNextImage() {
+                this.currentImageIndex = this.currentImageIndex < this.filteredImages.length - 1 ? 
+                    this.currentImageIndex + 1 : 0;
+                this.updateLightboxContent();
+            }
+
+            updateLightboxContent() {
+                const currentItem = this.filteredImages[this.currentImageIndex];
+                if (currentItem) {
+                    const img = currentItem.querySelector('img');
+                    const overlay = currentItem.querySelector('.gallery-overlay');
+                    const title = overlay.querySelector('h3').textContent;
+                    const description = overlay.querySelector('p').textContent;
+                    
+                    this.showLightboxImage(img.src, title, description);
+                }
+            }
+
+            setupScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in');
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all gallery categories
+                document.querySelectorAll('.gallery-category').forEach(category => {
+                    observer.observe(category);
+                });
+            }
+
+            setupBackToTop() {
+                const backToTopBtn = document.getElementById('back-to-top');
+                
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        backToTopBtn.classList.remove('hidden');
+                    } else {
+                        backToTopBtn.classList.add('hidden');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            
+
+            loadMorePhotos() {
+                // Add more photo placeholders (in a real app, this would fetch from API)
+                const additionalPhotos = [
+                    {
+                        category: 'race',
+                        src: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop&crop=center',
+                        title: 'Morning Energy',
+                        description: 'Pre-race warm-up sessions'
+                    },
+                    {
+                        category: 'community',
+                        src: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&h=300&fit=crop&crop=center',
+                        title: 'Community Spirit',
+                        description: 'Local businesses supporting runners'
+                    },
+                    {
+                        category: 'charity',
+                        src: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop&crop=center',
+                        title: 'Making a Difference',
+                        description: 'Charity volunteers collecting donations'
+                    }
+                ];
+
+                additionalPhotos.forEach(photo => {
+                    const categorySection = document.querySelector(`[data-category="${photo.category}"] .gallery-grid`);
+                    if (categorySection) {
+                        const newItem = this.createGalleryItem(photo);
+                        categorySection.appendChild(newItem);
+                    }
+                });
+
+                // Update collections
+                this.collectAllImages();
+                
+                // Show success message
+                this.showToast('New photos loaded successfully!');
+            }
+
+            createGalleryItem(photo) {
+                const item = document.createElement('div');
+                item.className = 'gallery-item animate-fade-in';
+                item.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3 class="font-semibold mb-1">${photo.title}</h3>
+                        <p class="text-sm">${photo.description}</p>
+                    </div>
+                `;
+                return item;
+            }
+
+            showToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-4 right-4 bg-primary text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-y-full transition-transform duration-300';
+                toast.textContent = message;
+                
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.transform = 'translateY(0)';
+                }, 100);
+                
+                setTimeout(() => {
+                    toast.style.transform = 'translateY(full)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+        }
+
+        // Initialize gallery when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new GalleryManager();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
