@@ -1,287 +1,524 @@
 // Configuration
-const CONFIG = {
-  SCROLL_THRESHOLD: 600,
-  ANIMATION_DELAY: 100
-};
+        const CONFIG = {
+          SCROLL_THRESHOLD: 600,
+          ANIMATION_DELAY: 100,
+          PARALLAX_SPEED: 0.5
+        };
 
-
-
-// DOM Elements
-const navbar = document.getElementById('navbar');
-const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
-const backToTopBtn = document.getElementById('back-to-top');
-const contactForm = document.getElementById('contact-form');
-const resultsTable = document.getElementById('results-table');
-const toastContainer = document.getElementById('toast-container');
-const modalOverlay = document.getElementById('modal-overlay');
-
-// Navigation functionality
-function initNavigation() {
-  // Mobile menu toggle
-  mobileMenuBtn?.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-  });
-
-  // Close mobile menu when clicking on links
-  document.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-    });
-  });
-
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        const offset = navbar.offsetHeight + 20;
-        const targetPosition = target.offsetTop - offset;
-        window.scrollTo({
-          top: targetPosition,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-
-  // Update active nav links on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-
-  function updateActiveLink() {
-    const scrollPos = window.scrollY + navbar.offsetHeight + 50;
-    
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      const sectionId = section.getAttribute('id');
-      
-      if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active');
+        // Utility functions for error handling
+        const safeQuerySelector = (selector) => {
+          try {
+            return document.querySelector(selector);
+          } catch (error) {
+            console.error(`Error selecting element: ${selector}`, error);
+            return null;
           }
-        });
-      }
-    });
-  }
+        };
 
-  window.addEventListener('scroll', updateActiveLink);
-}
+        const safeQuerySelectorAll = (selector) => {
+          try {
+            return document.querySelectorAll(selector);
+          } catch (error) {
+            console.error(`Error selecting elements: ${selector}`, error);
+            return [];
+          }
+        };
 
-// Scroll effects
-function initScrollEffects() {
-  let lastScrollY = 0;
-  
-  window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-    
-    // Navbar scroll effect
-    if (currentScrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-    
-    // Back to top button
-    if (currentScrollY > CONFIG.SCROLL_THRESHOLD) {
-      backToTopBtn?.classList.remove('hidden');
-    } else {
-      backToTopBtn?.classList.add('hidden');
-    }
-    
-    lastScrollY = currentScrollY;
-  });
-  
-  // Back to top functionality
-  backToTopBtn?.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-}
+        const safeAddEventListener = (element, event, handler) => {
+          if (element && typeof handler === 'function') {
+            try {
+              element.addEventListener(event, handler);
+            } catch (error) {
+              console.error(`Error adding event listener for ${event}`, error);
+            }
+          }
+        };
 
-// Intersection Observer for animations
-function initAnimations() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
+        // DOM Elements with error handling
+        const navbar = safeQuerySelector('#navbar');
+        const mobileMenuBtn = safeQuerySelector('#mobile-menu-btn');
+        const mobileMenu = safeQuerySelector('#mobile-menu');
+        const backToTopBtn = safeQuerySelector('#back-to-top');
+        const scrollProgress = safeQuerySelector('#scroll-progress');
+        const parallaxBg = safeQuerySelector('#parallax-bg');
+        const loadingOverlay = safeQuerySelector('#loading-overlay');
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, index * CONFIG.ANIMATION_DELAY);
-      }
-    });
-  }, observerOptions);
-
-  // Observe all fade-in elements
-  document.querySelectorAll('.fade-in').forEach(el => {
-    observer.observe(el);
-  });
-}
-
-
-
-// FAQ Accordion
-
-function initFAQ() {
-    const faqItems = document.querySelectorAll('.faq-item');
-
-    faqItems.forEach(item => {
-      const questionBtn = item.querySelector('.faq-question');
-      const answer = item.querySelector('.faq-answer');
-      const icon = item.querySelector('.faq-icon');
-
-      // Initially hide all answers
-      answer.classList.add('hidden');
-
-      questionBtn.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-
-        // Close all
-        faqItems.forEach(otherItem => {
-          otherItem.classList.remove('active');
-          otherItem.querySelector('.faq-answer').classList.add('hidden');
-          otherItem.querySelector('.faq-icon').textContent = '+';
+        // Page Loading
+        safeAddEventListener(window, 'load', () => {
+            setTimeout(() => {
+                if (loadingOverlay) {
+                    loadingOverlay.classList.add('hidden');
+                }
+            }, 500);
         });
 
-        // Open clicked if not already active
-        if (!isActive) {
-          item.classList.add('active');
-          answer.classList.remove('hidden');
-          icon.textContent = '+';
+        // Navigation functionality
+        function initNavigation() {
+            try {
+                // Mobile menu toggle
+                safeAddEventListener(mobileMenuBtn, 'click', () => {
+                    if (mobileMenu && mobileMenuBtn) {
+                        const isExpanded = mobileMenu.classList.contains('show');
+                        
+                        if (isExpanded) {
+                            mobileMenu.classList.remove('show');
+                            mobileMenuBtn.classList.remove('active');
+                            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        } else {
+                            mobileMenu.classList.add('show');
+                            mobileMenuBtn.classList.add('active');
+                            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                        }
+                    }
+                });
+
+                // Close mobile menu when clicking on links
+                const mobileNavLinks = safeQuerySelectorAll('.mobile-nav-link');
+                mobileNavLinks.forEach(link => {
+                    safeAddEventListener(link, 'click', () => {
+                        if (mobileMenu && mobileMenuBtn) {
+                            mobileMenu.classList.remove('show');
+                            mobileMenuBtn.classList.remove('active');
+                            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                });
+
+                // Smooth scroll for anchor links
+                const anchorLinks = safeQuerySelectorAll('a[href^="#"]');
+                anchorLinks.forEach(link => {
+                    safeAddEventListener(link, 'click', (e) => {
+                        try {
+                            e.preventDefault();
+                            const targetId = link.getAttribute('href');
+                            const target = safeQuerySelector(targetId);
+                            
+                            if (target) {
+                                const offset = navbar ? navbar.offsetHeight + 20 : 80;
+                                const targetPosition = target.offsetTop - offset;
+                                
+                                window.scrollTo({
+                                    top: Math.max(0, targetPosition),
+                                    behavior: 'smooth'
+                                });
+                            }
+                        } catch (error) {
+                            console.error('Error in smooth scroll:', error);
+                        }
+                    });
+                });
+
+                // Update active nav links on scroll
+                const sections = safeQuerySelectorAll('section[id]');
+                const navLinks = safeQuerySelectorAll('.nav-link, .mobile-nav-link');
+
+                function updateActiveLink() {
+                    try {
+                        const scrollPos = window.scrollY + (navbar ? navbar.offsetHeight : 80) + 50;
+                        
+                        sections.forEach(section => {
+                            const sectionTop = section.offsetTop;
+                            const sectionHeight = section.offsetHeight;
+                            const sectionId = section.getAttribute('id');
+                            
+                            if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                                navLinks.forEach(link => {
+                                    link.classList.remove('active');
+                                    if (link.getAttribute('href') === `#${sectionId}`) {
+                                        link.classList.add('active');
+                                    }
+                                });
+                            }
+                        });
+                    } catch (error) {
+                        console.error('Error updating active link:', error);
+                    }
+                }
+
+                safeAddEventListener(window, 'scroll', updateActiveLink);
+            } catch (error) {
+                console.error('Error initializing navigation:', error);
+            }
         }
-      });
-    });
-  }
 
-  document.addEventListener('DOMContentLoaded', initFAQ);
+        // Enhanced Scroll Effects with Parallax
+        function initScrollEffects() {
+            let lastScrollY = 0;
+            let ticking = false;
+            
+            function updateScroll() {
+                try {
+                    const currentScrollY = Math.max(0, window.scrollY);
+                    const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const scrollPercent = documentHeight > 0 ? (currentScrollY / documentHeight) * 100 : 0;
+                    
+                    // Update scroll progress bar
+                    if (scrollProgress) {
+                        scrollProgress.style.width = Math.min(100, Math.max(0, scrollPercent)) + '%';
+                    }
+                    
+                    // Navbar scroll effect
+                    if (navbar) {
+                        if (currentScrollY > 50) {
+                            navbar.classList.add('scrolled');
+                        } else {
+                            navbar.classList.remove('scrolled');
+                        }
+                    }
+                    
+                    // Back to top button
+                    if (backToTopBtn) {
+                        if (currentScrollY > CONFIG.SCROLL_THRESHOLD) {
+                            backToTopBtn.classList.add('show');
+                        } else {
+                            backToTopBtn.classList.remove('show');
+                        }
+                    }
 
+                    // Parallax background effect
+                    if (parallaxBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        const parallaxOffset = currentScrollY * CONFIG.PARALLAX_SPEED;
+                        parallaxBg.style.transform = `translate3d(0, ${parallaxOffset}px, 0)`;
+                    }
+                    
+                    lastScrollY = currentScrollY;
+                    ticking = false;
+                } catch (error) {
+                    console.error('Error in scroll update:', error);
+                    ticking = false;
+                }
+            }
+            
+            function requestTick() {
+                if (!ticking) {
+                    requestAnimationFrame(updateScroll);
+                    ticking = true;
+                }
+            }
+            
+            safeAddEventListener(window, 'scroll', requestTick);
+            
+            // Back to top functionality
+            safeAddEventListener(backToTopBtn, 'click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
 
+        // Enhanced Intersection Observer for animations
+        function initAnimations() {
+            try {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
 
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        try {
+                            if (entry.isIntersecting) {
+                                const element = entry.target;
+                                const delay = element.style.getPropertyValue('--stagger-delay') || 0;
+                                
+                                setTimeout(() => {
+                                    element.classList.add('visible');
+                                }, delay * 100);
+                            }
+                        } catch (error) {
+                            console.error('Error in intersection observer:', error);
+                        }
+                    });
+                }, observerOptions);
 
-// Utility functions
-function formatTime(seconds) {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const secs = seconds % 60;
-  
-  if (hours > 0) {
-    return `${hours}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  } else {
-    return `${minutes}:${secs.toString().padStart(2, '0')}`;
-  }
-}
+                // Observe all animated elements
+                const animatedElements = safeQuerySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .fade-in-up, .fade-in-scale');
+                animatedElements.forEach(el => {
+                    observer.observe(el);
+                });
 
-function debounce(func, wait) {
-  let timeout;
-  return function executedFunction(...args) {
-    const later = () => {
-      clearTimeout(timeout);
-      func(...args);
-    };
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-  };
-}
+                // Timeline items observer
+                const timelineObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        try {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                            }
+                        } catch (error) {
+                            console.error('Error in timeline observer:', error);
+                        }
+                    });
+                }, { threshold: 0.3 });
 
-// Lazy loading for images
-function initLazyLoading() {
-  const images = document.querySelectorAll('img[data-src]');
-  
-  const imageObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        img.src = img.dataset.src;
-        img.classList.remove('lazy');
-        observer.unobserve(img);
-      }
-    });
-  });
-  
-  images.forEach(img => imageObserver.observe(img));
-}
+                const timelineItems = safeQuerySelectorAll('.timeline-item');
+                timelineItems.forEach(item => {
+                    timelineObserver.observe(item);
+                });
+            } catch (error) {
+                console.error('Error initializing animations:', error);
+            }
+        }
 
-// Initialize app
-document.addEventListener('DOMContentLoaded', () => {
-  initNavigation();
-  initScrollEffects();
-  initAnimations();
-  initResults();
-  initFAQ();
-  contactForm();
-  initModal();
-  initLazyLoading();
-  
-  
-});
+        // Animated Counter for Statistics
+        function initCounters() {
+            try {
+                const counters = safeQuerySelectorAll('.animate-counter');
+                
+                const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        try {
+                            if (entry.isIntersecting) {
+                                const counter = entry.target;
+                                const target = parseFloat(counter.dataset.target) || 0;
+                                const suffix = counter.textContent.replace(/[0-9.]/g, '');
+                                
+                                animateCounter(counter, 0, target, suffix, 2000);
+                                counterObserver.unobserve(counter);
+                            }
+                        } catch (error) {
+                            console.error('Error in counter observer:', error);
+                        }
+                    });
+                });
 
+                counters.forEach(counter => counterObserver.observe(counter));
+            } catch (error) {
+                console.error('Error initializing counters:', error);
+            }
+        }
 
-// Gallery
-document.addEventListener("DOMContentLoaded", function () {
-    const galleryImages = document.querySelectorAll(".gallery-img");
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const closeBtn = document.getElementById("close-lightbox");
+        function animateCounter(element, start, end, suffix, duration) {
+            try {
+                const range = end - start;
+                const startTime = performance.now();
+                
+                function updateCounter(currentTime) {
+                    try {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        
+                        // Easing function for smooth animation
+                        const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+                        const current = start + (range * easeOutCubic);
+                        
+                        if (element) {
+                            if (end > 1000) {
+                                element.textContent = Math.floor(current).toLocaleString() + suffix;
+                            } else {
+                                element.textContent = current.toFixed(1) + suffix;
+                            }
+                        }
+                        
+                        if (progress < 1 && element) {
+                            requestAnimationFrame(updateCounter);
+                        }
+                    } catch (error) {
+                        console.error('Error updating counter:', error);
+                    }
+                }
+                
+                requestAnimationFrame(updateCounter);
+            } catch (error) {
+                console.error('Error in animate counter:', error);
+            }
+        }
 
-    galleryImages.forEach((img) => {
-      img.addEventListener("click", () => {
-        lightboxImg.src = img.src;
-        lightbox.classList.remove("hidden");
-      });
-    });
+        // FAQ Accordion with Enhanced Animation
+        function initFAQ() {
+            try {
+                const faqItems = safeQuerySelectorAll('.faq-item');
 
-    closeBtn.addEventListener("click", () => {
-      lightbox.classList.add("hidden");
-      lightboxImg.src = "";
-    });
+                faqItems.forEach(item => {
+                    const questionBtn = item.querySelector('.faq-question');
+                    const answer = item.querySelector('.faq-answer');
+                    const icon = item.querySelector('.faq-icon');
 
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) {
-        lightbox.classList.add("hidden");
-        lightboxImg.src = "";
-      }
-    });
-  });
+                    safeAddEventListener(questionBtn, 'click', () => {
+                        try {
+                            const isActive = item.classList.contains('active');
 
-  
-  // Upcoming event img hover effect
-  // Animate images on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('-translate-y-3', 'scale-105'); // move + zoom
-    } else {
-      entry.target.classList.remove('-translate-y-3', 'scale-105');
-    }
-  });
-}, { threshold: 0.3 }); // triggers when 30% visible
+                            // Close all other items
+                            faqItems.forEach(otherItem => {
+                                if (otherItem !== item && otherItem.classList.contains('active')) {
+                                    otherItem.classList.remove('active');
+                                    const otherAnswer = otherItem.querySelector('.faq-answer');
+                                    const otherIcon = otherItem.querySelector('.faq-icon');
+                                    const otherBtn = otherItem.querySelector('.faq-question');
+                                    
+                                    if (otherAnswer) otherAnswer.style.maxHeight = '0px';
+                                    if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                                }
+                            });
 
-document.querySelectorAll('.event-img').forEach(img => {
-  observer.observe(img);
-});
+                            // Toggle current item
+                            if (!isActive) {
+                                item.classList.add('active');
+                                if (answer) answer.style.maxHeight = answer.scrollHeight + 'px';
+                                if (icon) icon.style.transform = 'rotate(45deg)';
+                                if (questionBtn) questionBtn.setAttribute('aria-expanded', 'true');
+                            } else {
+                                item.classList.remove('active');
+                                if (answer) answer.style.maxHeight = '0px';
+                                if (icon) icon.style.transform = 'rotate(0deg)';
+                                if (questionBtn) questionBtn.setAttribute('aria-expanded', 'false');
+                            }
+                        } catch (error) {
+                            console.error('Error in FAQ toggle:', error);
+                        }
+                    });
+                });
+            } catch (error) {
+                console.error('Error initializing FAQ:', error);
+            }
+        }
 
+        // Gallery Lightbox with Enhanced Effects
+        function initGallery() {
+            try {
+                const galleryImages = safeQuerySelectorAll(".gallery-img");
+                const lightbox = safeQuerySelector("#lightbox");
+                const lightboxImg = safeQuerySelector("#lightbox-img");
+                const closeBtn = safeQuerySelector("#close-lightbox");
 
-// Animate cards on scroll
-const obserever = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('scale-105', '-translate-y-2');
-    } else {
-      entry.target.classList.remove('scale-105', '-translate-y-2');
-    }
-  });
-}, { threshold: 0.3 });
+                galleryImages.forEach((img) => {
+                    safeAddEventListener(img, 'click', () => {
+                        try {
+                            if (lightboxImg && lightbox) {
+                                lightboxImg.src = img.src;
+                                lightboxImg.alt = img.alt || 'Gallery image';
+                                lightbox.classList.remove("hidden");
+                                lightbox.style.opacity = '0';
+                                setTimeout(() => {
+                                    if (lightbox) lightbox.style.opacity = '1';
+                                }, 10);
+                                
+                                // Focus management for accessibility
+                                if (closeBtn) closeBtn.focus();
+                            }
+                        } catch (error) {
+                            console.error('Error opening lightbox:', error);
+                        }
+                    });
+                });
 
-document.querySelectorAll('.event-card').forEach(card => {
-  observer.observe(card);
-});
+                function closeLightbox() {
+                    try {
+                        if (lightbox) {
+                            lightbox.style.opacity = '0';
+                            setTimeout(() => {
+                                if (lightbox && lightboxImg) {
+                                    lightbox.classList.add("hidden");
+                                    lightboxImg.src = "";
+                                    lightboxImg.alt = "";
+                                }
+                            }, 300);
+                        }
+                    } catch (error) {
+                        console.error('Error closing lightbox:', error);
+                    }
+                }
+
+                safeAddEventListener(closeBtn, 'click', closeLightbox);
+
+                safeAddEventListener(lightbox, 'click', (e) => {
+                    if (e.target === lightbox) {
+                        closeLightbox();
+                    }
+                });
+
+                // Keyboard navigation
+                safeAddEventListener(document, 'keydown', (e) => {
+                    if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+                        closeLightbox();
+                    }
+                });
+            } catch (error) {
+                console.error('Error initializing gallery:', error);
+            }
+        }
+
+        // Mouse parallax effect for hero section
+        function initMouseParallax() {
+            try {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                
+                const hero = safeQuerySelector('#hero');
+                const floatingElements = hero ? hero.querySelectorAll('.floating-element') : [];
+                
+                safeAddEventListener(hero, 'mousemove', (e) => {
+                    try {
+                        const { clientX, clientY } = e;
+                        const { innerWidth, innerHeight } = window;
+                        
+                        const xPercent = (clientX / innerWidth - 0.5) * 2;
+                        const yPercent = (clientY / innerHeight - 0.5) * 2;
+                        
+                        floatingElements.forEach((element, index) => {
+                            const speed = (index + 1) * 0.5;
+                            const x = xPercent * speed * 10;
+                            const y = yPercent * speed * 10;
+                            
+                            element.style.transform = `translate(${x}px, ${y}px)`;
+                        });
+                    } catch (error) {
+                        console.error('Error in mouse parallax:', error);
+                    }
+                });
+                
+                safeAddEventListener(hero, 'mouseleave', () => {
+                    try {
+                        floatingElements.forEach((element) => {
+                            element.style.transform = 'translate(0, 0)';
+                        });
+                    } catch (error) {
+                        console.error('Error resetting parallax:', error);
+                    }
+                });
+            } catch (error) {
+                console.error('Error initializing mouse parallax:', error);
+            }
+        }
+
+        // Initialize all features
+        safeAddEventListener(document, 'DOMContentLoaded', () => {
+            try {
+                initNavigation();
+                initScrollEffects();
+                initAnimations();
+                initCounters();
+                initFAQ();
+                initGallery();
+                initMouseParallax();
+            } catch (error) {
+                console.error('Error during initialization:', error);
+            }
+        });
+
+        // Performance optimization: Throttle resize events
+        let resizeTimeout;
+        safeAddEventListener(window, 'resize', () => {
+            try {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    // Recalculate any position-dependent elements
+                    if (parallaxBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        const currentScrollY = Math.max(0, window.scrollY);
+                        const parallaxOffset = currentScrollY * CONFIG.PARALLAX_SPEED;
+                        parallaxBg.style.transform = `translate3d(0, ${parallaxOffset}px, 0)`;
+                    }
+                }, 250);
+            } catch (error) {
+                console.error('Error in resize handler:', error);
+            }
+        });
+
+        // Error boundary for unhandled errors
+        safeAddEventListener(window, 'error', (e) => {
+            console.error('Unhandled error:', e.error);
+        });
+
+        safeAddEventListener(window, 'unhandledrejection', (e) => {
+            console.error('Unhandled promise rejection:', e.reason);
+        });
